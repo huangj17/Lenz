@@ -75,6 +75,12 @@ function Header({ onClose, onDragStart }: { onClose: () => void; onDragStart: ()
   );
 }
 
+
+/** popup 高度上限:当前显示器可用高度减去上下留白,译文不超屏时一次完整展示。 */
+function popupMaxHeight(): number {
+  return Math.max(240, window.screen.availHeight - 48);
+}
+
 export function PopupWindow() {
   const { t, i18n } = useTranslation();
   const engines = useConfigStore((s) => s.config.translator.engines);
@@ -285,12 +291,12 @@ export function PopupWindow() {
   }, [bumpDragGuard, cancelAndHide]);
 
   // ── 内容尺寸变化 → 调整窗口高度(spec 09 §3.1)──────────────────────────
-  // 测量卡片实际高度,请求后端把窗口调到该高度(夹紧 96~480)。resize_popup 命令
+  // 测量卡片实际高度,请求后端把窗口调到该高度(夹紧 96~屏幕可用高度)。resize_popup 命令
   // 调整后会把窗口夹回显示器内(避免长译文底部溢出),并在 macOS 上刷新窗口阴影。
   const resizeToContent = useCallback(() => {
     const el = cardRef.current;
     if (!el) return;
-    const h = Math.min(480, Math.max(96, Math.ceil(el.getBoundingClientRect().height)));
+    const h = Math.min(popupMaxHeight(), Math.max(96, Math.ceil(el.getBoundingClientRect().height)));
     void screenshotApi.resizePopup(h);
   }, []);
 
@@ -474,11 +480,12 @@ export function PopupWindow() {
         title={t("popup.resizeWidth")}
         className="absolute right-0 top-0 z-10 h-full w-1.5 cursor-ew-resize touch-none"
       />
-      {/* max-h 与下方 resizeToContent 的 480 夹紧值一致:内容超高时卡片本身封顶,
-          由译文区(flex-1 min-h-0)内部滚动吸收溢出,底部 footer 始终固定可见。 */}
+      {/* max-h 与 resizeToContent 的夹紧值一致(屏幕可用高度):译文尽量一次完整展示,
+          仅超出屏幕时卡片封顶,由译文区(flex-1 min-h-0)内部滚动吸收溢出,footer 始终可见。 */}
       <div
         ref={cardRef}
-        className="ln-popup flex max-h-[480px] flex-col overflow-hidden rounded-[11px]"
+        className="ln-popup flex flex-col overflow-hidden rounded-[11px]"
+        style={{ maxHeight: popupMaxHeight() }}
       >
         <Header onClose={cancelAndHide} onDragStart={bumpDragGuard} />
 
