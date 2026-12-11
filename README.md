@@ -6,14 +6,14 @@
 
 ## 📦 下载与安装
 
-v0.1.6 修复了一轮代码审查发现的问题：未填写地址的模型引擎不再默认发往 OpenAI，Windows 划词不再丢失剪贴板，重复启动只保留一个实例，快捷键冲突不再连带失效。下载与验证范围见 [v0.1.6 发布说明](https://github.com/huangj17/Lenz/releases/tag/v0.1.6)。
+v0.1.7 让划词/截图翻译弹框随译文增高，长译文可一次完整显示，仅超出屏幕高度时才滚动。下载与验证范围见 [v0.1.7 发布说明](https://github.com/huangj17/Lenz/releases/tag/v0.1.7)。
 
 | 平台 | 安装包 | 最低系统版本 |
 |---|---|---|
-| macOS Apple Silicon | [aarch64 DMG](https://github.com/huangj17/Lenz/releases/download/v0.1.6/Lenz_0.1.6_aarch64.dmg) | macOS 12 |
-| macOS Intel | [x64 DMG](https://github.com/huangj17/Lenz/releases/download/v0.1.6/Lenz_0.1.6_x64.dmg) | macOS 12 |
-| Windows x64（推荐，腾讯云等 OCR） | [普通 EXE 安装包](https://github.com/huangj17/Lenz/releases/download/v0.1.6/Lenz_0.1.6_windows_x64_setup.exe) | Windows 10 1809 |
-| Windows x64（可选，系统 OCR） | [MSIX + 安装助手 ZIP](https://github.com/huangj17/Lenz/releases/download/v0.1.6/Lenz_0.1.6_windows_x64_test-signed.zip) | Windows 10 1809 |
+| macOS Apple Silicon | [aarch64 DMG](https://github.com/huangj17/Lenz/releases/download/v0.1.7/Lenz_0.1.7_aarch64.dmg) | macOS 12 |
+| macOS Intel | [x64 DMG](https://github.com/huangj17/Lenz/releases/download/v0.1.7/Lenz_0.1.7_x64.dmg) | macOS 12 |
+| Windows x64（推荐，腾讯云等 OCR） | [普通 EXE 安装包](https://github.com/huangj17/Lenz/releases/download/v0.1.7/Lenz_0.1.7_windows_x64_setup.exe) | Windows 10 1809 |
+| Windows x64（可选，系统 OCR） | [MSIX + 安装助手 ZIP](https://github.com/huangj17/Lenz/releases/download/v0.1.7/Lenz_0.1.7_windows_x64_test-signed.zip) | Windows 10 1809 |
 
 macOS 打开 DMG 后将 Lenz 拖入「应用程序」。本版使用 ad-hoc 签名，尚未完成 Developer ID 签名与公证；首次打开可能需要在系统「隐私与安全性」中确认。
 
@@ -23,9 +23,9 @@ Windows 推荐下载普通 **EXE 安装包**,无需手动导入证书。安装�
 
 以后需要 Windows 系统 OCR 时,可选安装 **MSIX + 安装助手 ZIP**。此版本需要包身份及对应 OCR 语言包;当前使用 365 天自签测试证书,需用户检查后明确导入「本地计算机 → 受信任人」。仅导入证书不能让普通 EXE 启用系统 OCR。切换前请退出应用,按安装说明区分 EXE 与 MSIX 启动入口。详细步骤见 [Windows 分发指南](docs/windows-distribution.md)。
 
-已安装旧版的 Windows 用户请先完全退出 Lenz，再覆盖安装新版 EXE。安装后可在「关于」查看 0.1.6，本机配置会保留。Windows 客户端的快捷键翻译、混合 DPI、升级和卸载仍待实测。普通 EXE 可能显示未知发布者或 SmartScreen 提示。
+已安装旧版的 Windows 用户请先完全退出 Lenz，再覆盖安装新版 EXE。安装后可在「关于」查看 0.1.7，本机配置会保留。Windows 客户端的快捷键翻译、混合 DPI、升级和卸载仍待实测。普通 EXE 可能显示未知发布者或 SmartScreen 提示。
 
-安装产物附带 [SHA256SUMS.txt](https://github.com/huangj17/Lenz/releases/download/v0.1.6/SHA256SUMS.txt)。
+安装产物附带 [SHA256SUMS.txt](https://github.com/huangj17/Lenz/releases/download/v0.1.7/SHA256SUMS.txt)。
 
 ## ✨ 核心功能
 
@@ -54,7 +54,7 @@ Bob 是 macOS 上广受好评的翻译工具，但仅支持 macOS、订阅制收
 
 ## 🚧 项目状态
 
-v0.1.6 的功能实现与平台运行验收见 [`docs/TODO.md`](docs/TODO.md)。
+v0.1.7 的功能实现与平台运行验收见 [`docs/TODO.md`](docs/TODO.md)。
 
 | 里程碑 | 当前状态 |
 |---|---|
